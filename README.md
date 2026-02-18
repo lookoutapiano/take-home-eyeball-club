@@ -91,11 +91,15 @@ pnpm dev  # Runs on http://localhost:5173
 
 **Frontend:** React 18 + Vite + TypeScript | TanStack Query | shadcn/ui + Tailwind CSS
 
+**Features:**
 - **Smart Queue Detection**: Automatically extends PIN validity when detecting queue patterns
 - **Dynamic PIN Lifecycle**: 6-character PINs activate 15 min before appointment, with intelligent expiration
 - **Real-time Updates**: Auto-polling every 30 seconds via TanStack Query
 - **Data Privacy**: Names and phone numbers masked in public list
 - **Rate Limiting**: Redis-based protection against PIN brute-force attempts
+- **Responsive Design**: Mobile-friendly interface that adapts to all screen sizes
+- **Success Screen**: PIN display with one-click copy-to-clipboard functionality
+- **Clean UI**: Modern interface built with shadcn/ui components and Tailwind CSS
 
 **PIN Timeline Example (11:00 AM appointment):**
 
