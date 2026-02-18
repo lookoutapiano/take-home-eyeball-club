@@ -56,6 +56,7 @@ VITE_API_BASE_URL=http://localhost:3001/api/v1/reservations
 - Docker & Docker Compose
 
 **Recommended VSCode Extensions:**
+
 - ESLint
 - Prettier - Code formatter
 - Pretty TypeScript Errors
@@ -87,6 +88,7 @@ pnpm dev  # Runs on http://localhost:5173
 ## Tech Stack & Features
 
 **Backend:** Node.js + Express + TypeScript | PostgreSQL | Redis | Jest
+
 **Frontend:** React 18 + Vite + TypeScript | TanStack Query | shadcn/ui + Tailwind CSS
 
 - **Smart Queue Detection**: Automatically extends PIN validity when detecting queue patterns
