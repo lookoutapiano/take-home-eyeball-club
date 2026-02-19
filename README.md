@@ -92,8 +92,9 @@ pnpm dev  # Runs on http://localhost:5173
 **Frontend:** React 18 + Vite + TypeScript | TanStack Query | shadcn/ui + Tailwind CSS
 
 **Features:**
+
 - **Smart Queue Detection**: Automatically extends PIN validity when detecting queue patterns
-- **Dynamic PIN Lifecycle**: 6-character PINs activate 15 min before appointment, with intelligent expiration
+- **Dynamic PIN Lifecycle**: 6-character PINs activate 15 min before appointment
 - **Real-time Updates**: Auto-polling every 30 seconds via TanStack Query
 - **Data Privacy**: Names and phone numbers masked in public list
 - **Rate Limiting**: Redis-based protection against PIN brute-force attempts
@@ -120,6 +121,24 @@ pnpm build            # Build for production
 docker-compose down        # Stop containers
 docker-compose down -v     # Stop and remove data volumes
 ```
+
+## Queue Detection Algorithm
+
+The system intelligently extends PIN validity when detecting queue patterns at the police station:
+
+**Detection Logic:**
+
+- Tracks all PIN confirmations with Redis-backed timestamps
+- Analyzes the time interval between consecutive confirmations
+- If confirmations occur within **3 minutes** of each other, the system identifies a queue pattern
+- Applies to situations where multiple people arrive and confirm PINs in sequence
+
+**Extension Calculation:**
+
+- For each person detected in the queue, the system adds **3 minutes** to the next person's PIN validity
+- Example: If 3 people confirm PINs within 180-second intervals, the 4th person gets a 9-minute extension (3 × 3 minutes)
+- Extensions are applied automatically and transparently to prevent valid PINs from expiring while users wait in line
+- This accommodates real-world scenarios where the PIN entry machine isn't at the entrance
 
 ## Testing
 
